@@ -219,6 +219,27 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
   .btn{flex:1 1 100%;justify-content:center}
 }
 </style>
+<style id="vivid">
+/* 11/30 형: 작업방판과 같은 선명한 색 + 카드 색 채움 + 그라데이션 글자 */
+:root{
+  --c-edu:#3A86E6; --c-plat:#4157C9; --c-event:#0BBA9F; --c-journal:#E2468E; --c-ax:#9455E0;   /* 11/30: 채도 낮춤, 플랫폼은 밝은 남색, 행사는 더 눌러서 */
+  --grad:linear-gradient(100deg,#2E6BFF 0%,#8B3DF0 52%,#E62BAE 100%);
+}
+.btn-grad{box-shadow:0 10px 28px rgba(139,61,240,.35)}
+.sites .site,.sites .site-wide{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,color-mix(in srgb,var(--c) 80%,#0b0b35) 100%) !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid color-mix(in srgb,var(--c) 70%,#fff) !important;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 15%,transparent),0 10px 28px color-mix(in srgb,var(--c) 30%,transparent)}
+.sites .site:hover,.sites .site.is-active{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,#fff),0 0 28px color-mix(in srgb,var(--c) 50%,transparent),0 22px 44px color-mix(in srgb,var(--c) 35%,transparent)}
+.sites .site::before{display:none}
+.sites .site::after{background:#fff;opacity:.85}
+.sites .site-k{color:rgba(255,255,255,.82) !important}
+.sites .site h2{color:#fff}
+.sites .site p,.sites .site-url{color:rgba(255,255,255,.9) !important;opacity:1}
+.sites .mark{background:#fff !important;color:var(--c) !important;box-shadow:0 6px 16px rgba(0,0,0,.15) !important}
+.sites .arrow{background:transparent !important;border-color:rgba(255,255,255,.55) !important;color:#fff}
+.sites .site:hover .arrow,.sites .site.is-active .arrow{background:#fff !important;color:var(--c) !important;border-color:#fff !important}
+.sites .ax-tags li{background:rgba(255,255,255,.16) !important;border-color:rgba(255,255,255,.4) !important;color:#fff}
+.sites .badge{background:#fff !important;color:var(--c-ax) !important}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -596,7 +617,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
    - '동작 줄이기' 설정이면 저절로 돌지 않는다. Three.js를 못 불러와도 페이지는 그대로 동작한다. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const SITE_COLORS = ['#0073BB', '#3D509C', '#00A79E', '#8458A0', '#CF3F6A'];
+const SITE_COLORS = ['#3A86E6', '#4157C9', '#0BBA9F', '#E2468E', '#9455E0'];   /* 11/30: 작업방판과 같은 선명한 색 */
 const BALL_R = 0.15, DEPTH_NEAR = 1.4, DEPTH_FAR = 0.6, GROW = 1.6;
 const SPOKE_COLOR = new THREE.Color('#4A5063'), SPOKE_OPACITY = 0.9;
 
