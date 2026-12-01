@@ -223,7 +223,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
 /* 11/30 형: 작업방판과 같은 선명한 색 + 카드 색 채움 + 그라데이션 글자 */
 :root{
   --c-edu:#3A86E6; --c-plat:#4157C9; --c-event:#0BBA9F; --c-journal:#E2468E; --c-ax:#9455E0;   /* 11/30: 채도 낮춤, 플랫폼은 밝은 남색, 행사는 더 눌러서 */
-  --grad:linear-gradient(100deg,#2E6BFF 0%,#8B3DF0 52%,#E62BAE 100%);
+  --grad:linear-gradient(100deg,#3A86E6 0%,#9455E0 52%,#E2468E 100%);
 }
 .btn-grad{box-shadow:0 10px 28px rgba(139,61,240,.35)}
 .sites .site,.sites .site-wide{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,color-mix(in srgb,var(--c) 80%,#0b0b35) 100%) !important;-webkit-backdrop-filter:none;backdrop-filter:none;
@@ -239,6 +239,81 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
 .sites .site:hover .arrow,.sites .site.is-active .arrow{background:#fff !important;color:var(--c) !important;border-color:#fff !important}
 .sites .ax-tags li{background:rgba(255,255,255,.16) !important;border-color:rgba(255,255,255,.4) !important;color:#fff}
 .sites .badge{background:#fff !important;color:var(--c-ax) !important}
+</style>
+<style id="rf-footer">
+/* 12/01 형: 우리(작업방판) 남색 바닥글 */
+footer.rf{margin-top:0;border-top:0;background:#00143f;color:#c9ccd1;padding:40px 0 28px;font-size:14px}
+.rf .f-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:32px}
+.rf .flogo{height:40px;width:auto;display:block;margin-left:5px;opacity:.3}
+.rf .f-sns{display:flex;align-items:center;gap:6px}
+.rf .f-sns-t{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8f949b;margin-right:8px}
+.rf .f-sns a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);transition:background .25s,transform .3s}
+.rf .f-sns a svg{width:21px;height:21px}
+.rf .f-sns a:hover{transform:translateY(-3px)}
+.rf .f-sns a.ig:hover{background:linear-gradient(45deg,#f9a13a,#e1306c 50%,#8a3ab9)}
+.rf .f-sns a.th:hover{background:#000}
+.rf .f-sns a.nb svg rect{fill:#03c75a}
+.rf .f-sns a.nb:hover{background:rgba(3,199,90,.2)}
+.rf .f-sns a.yt svg rect{fill:#ff0033}
+.rf .f-sns a.yt:hover{background:rgba(255,0,51,.2)}
+/* 패밀리 사이트 연결 (추가) */
+.rf .f-fam{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.rf .f-fam-t{font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-right:6px}
+.rf .f-fam a{display:inline-flex;align-items:center;min-height:32px;color:#fff;font-weight:600;transition:color .2s}
+.rf .f-fam a:hover{color:#7CC4F2}
+.rf .f-soon{display:inline-flex;align-items:center;min-height:32px;color:#fff;font-weight:600;cursor:default}   /* AI·AX 직무교육: 다른 링크와 같은 흰색, 누르는 기능만 없음 */
+.rf .f-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-size:14px;color:#fff}
+.rf .f-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.rf .f-bottom{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.rf address{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;line-height:1.7;font-style:normal}
+.rf .copy{font-size:12px;margin-top:10px;color:#8f949b}
+@media (max-width:860px){.rf .f-top{flex-wrap:wrap}.rf .f-sns{width:100%}}
+@media (max-width:680px){.rf .flogo{height:32px}.rf address{flex-direction:column;gap:0}.rf .f-links{gap:6px 18px}}
+
+/* 바닥글 정리: 바탕은 위 메뉴와 같은 남색, 위아래 구분선 없앰, 패밀리 사이트(왼쪽)·정책 링크(오른쪽)를 한 줄로, 간격 줄임 */
+footer.rf{background:#001d5b;padding:32px 0 24px}
+.rf .f-top{padding-bottom:18px}
+.rf .f-mid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.rf .f-fam{border:0;padding:0}
+.rf .f-links{margin-top:0;gap:6px 22px;font-size:13px}
+.rf .f-bottom{border-top:0;margin-top:10px;padding-top:0}
+.rf .copy{margin-top:4px}
+.rf .f-links a.f-privacy{font-weight:800;color:#7CC4F2}   /* 개인정보처리방침은 눈에 띄게 (보호위원회 권고) */
+footer.rf{margin-top:100px}
+</style>
+<style id="about-line">
+/* 12/01 형: 회사 소개 한 줄 + 인증 표시 줄맞춤 (작업방판과 같게: 글은 한 줄, 글·인증 모두 가운데) */
+.about{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.about p{max-width:none}
+.about .more{min-height:0;margin-left:6px}
+.trust{justify-content:center}
+@media (min-width:1025px){.about p{white-space:nowrap}}
+</style>
+<style id="contact-tint">.contact{background:linear-gradient(135deg,rgba(58,134,230,.14),rgba(11,186,159,.09) 55%,rgba(148,85,224,.13))}</style>
+<style id="hub-center">
+/* 12/01 형: 버튼 두 개 뺀 만큼 왼쪽(공+제목)과 오른쪽 카드 묶음을 세로 가운데로 맞춤 */
+@media (min-width:1025px){.hub-grid{align-items:center}.hub-right{margin-top:0 !important}}
+</style>
+<style id="edge-deepen">
+/* 12/01 형: 마우스를 올리면 카드 안쪽에서 가장자리로 갈수록 색이 진해짐 (테두리 빛 대신). 위쪽 흰 줄은 뺌 */
+.sites .site::after{display:none}
+.sites .site,.sites .site-wide{transition:transform .35s,box-shadow .45s ease}
+.sites .site:hover,.sites .site.is-active{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000),
+             inset 0 0 46px 6px color-mix(in srgb,var(--c) 70%,#0b0b35),
+             0 22px 44px color-mix(in srgb,var(--c) 35%,transparent) !important}
+</style>
+<style id="hover-glass">
+/* 12/01 형: 평소 색은 그대로. 마우스를 올렸을 때만 투명 유리 느낌(윗면 반사광 + 흰 유리 테두리) + 가장자리 진해짐 */
+.sites .site::before{display:block !important;border-radius:inherit;pointer-events:none;opacity:0 !important;transition:opacity .4s;
+  background:linear-gradient(160deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 26%,rgba(255,255,255,0) 50%),
+             radial-gradient(120% 60% at 50% 120%,rgba(255,255,255,.16),transparent 60%) !important}
+.sites .site:hover::before,.sites .site.is-active::before{opacity:1 !important}
+.sites .site:hover,.sites .site.is-active{
+  border-color:rgba(255,255,255,.7) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.22),
+             inset 0 0 46px 6px color-mix(in srgb,var(--c) 70%,#0b0b35),
+             0 22px 44px color-mix(in srgb,var(--c) 35%,transparent) !important}
 </style>
 </head>
 <body>
@@ -320,10 +395,6 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
           </ul>
         </div>
       </div>
-        <div class="btns" data-reveal style="--d:.5s">
-          <a class="btn btn-grad" href="#finder">나에게 맞는 곳 찾기</a>
-          <a class="btn btn-line" href="#contact">문의하기</a>
-        </div>
       </div>
     </div>
   </section>
@@ -408,25 +479,38 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
   </section>
 </main>
 
-<footer>
+<footer class="rf">
   <div class="wrap">
-    <div class="ft">
-      <span class="logo"><img src="assets/kiumin_logo.png" alt="Kiumin" width="702" height="192"></span>
-      <nav class="ft-fam" aria-label="패밀리 사이트 바로가기">
-        <a href="https://kiumin.cafe24.com/" target="_blank" rel="noopener">키움인 교육</a>
-        <a href="http://kiumin.co.kr/" target="_blank" rel="noopener">AI 교육 플랫폼</a>
-        <a href="https://www.xn--cp5b6mf1u.kr/" target="_blank" rel="noopener">행사·전시</a>
-        <a href="https://www.aionjournal.com/" target="_blank" rel="noopener">AI 온저널</a>
-        <span class="ft-soon">AI·AX 직무교육</span>
-      </nav>
+    <div class="f-top">
+      <img class="flogo" src="assets/kiumin_logo_white.png" alt="KIUMIN" width="702" height="192">
+      <div class="f-sns">
+        <span class="f-sns-t">키움인 SNS</span>
+        <a class="ig" href="https://www.instagram.com/kiuminedu" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
+        <a class="th" href="https://www.threads.com/@kiuminedu" target="_blank" rel="noopener" aria-label="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.5-1.1 2.4-1.1 1 0 1.8.3 2.2.9.3.4.5 1 .6 1.7-.8-.1-1.6-.2-2.5-.1-2.5.1-4.1 1.6-4 3.6.1 1 .6 1.9 1.4 2.4.7.5 1.6.7 2.6.6 1.3-.1 2.3-.6 3-1.5.5-.7.9-1.5 1-2.6.6.4 1.1.9 1.3 1.4.4 1 .5 2.6-.9 4-1.2 1.2-2.6 1.7-4.8 1.7-2.4 0-4.2-.8-5.4-2.3-1.1-1.4-1.7-3.5-1.7-6.1s.6-4.7 1.7-6.1C6.9 4.8 8.7 4 11.1 4c2.4 0 4.3.8 5.5 2.3.6.8 1.1 1.7 1.4 2.8l1.8-.5c-.4-1.4-1-2.6-1.8-3.6C16.5 3 14.1 2 11.1 2 8.1 2 5.8 3 4.2 5c-1.4 1.8-2.2 4.2-2.2 7.1s.8 5.3 2.2 7.1C5.8 21 8.1 22 11.1 22c2.7 0 4.5-.7 6.1-2.2 2-2 2-4.6 1.3-6.2-.4-1.1-1.2-2-1.9-2.5zm-4.7 4.4c-1.1.1-2.2-.4-2.2-1.4 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.7 2.9z"/></svg></a>
+        <a class="nb" href="https://blog.naver.com/kiumin0500" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="900" fill="#fff">blog</text></svg></a>
+        <a class="yt" href="https://www.youtube.com/@kiumedu" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a>
+      </div>
     </div>
-    <p class="ft-info"><span>(주)키움인</span><span>전남광주통합특별시 북구 첨단벤처로 46, B동 1층</span><span>사업자등록번호 639-87-00847</span><span>TEL 1899-6432</span><span>kiumedu@kiumin.kr</span></p>
-    <div class="ft-bottom">
-      <p>© 2026 KIUMIN. All rights reserved.</p>
-      <nav class="ft-links" aria-label="정책 링크">
-        <a href="https://kiumin.cafe24.com/default/policy/policy01.php?sub=01" target="_blank" rel="noopener">개인정보처리방침</a>
-        <a href="https://kiumin.cafe24.com/default/policy/policy02.php?sub=02" target="_blank" rel="noopener">이메일무단수집거부</a>
-      </nav>
+    <div class="f-mid">
+    <nav class="f-fam" aria-label="패밀리 사이트 바로가기">
+      <span class="f-fam-t">FAMILY SITE</span>
+      <a href="https://www.xn--cp5b6mf1u.com/" target="_blank" rel="noopener">키움인 교육<span class="sr-only">(새 창)</span></a>
+      <a href="platform.html">AI 교육 플랫폼</a>
+      <a href="https://www.xn--cp5b6mf1u.kr/" target="_blank" rel="noopener">행사·전시<span class="sr-only">(새 창)</span></a>
+      <a href="https://www.aionjournal.com/" target="_blank" rel="noopener">AI 온저널<span class="sr-only">(새 창)</span></a>
+      <span class="f-soon">AI·AX 직무교육</span>
+    </nav>
+    <nav class="f-links" aria-label="정책 링크">
+      <a class="f-privacy" href="policy.html#privacy">개인정보처리방침</a>
+      <a href="policy.html#email">이메일무단수집거부</a>
+      <a href="#contact">1:1문의</a>
+    </nav>
+    </div>
+    <div class="f-bottom">
+      <address>
+        <span>회사 : ㈜키움인</span><span>주소 : 전남광주통합특별시 북구 첨단벤처로 46, B동 1층</span><span>사업자등록번호 : 639-87-00847</span><span>TEL : 1899-6432</span><span>EMAIL : kiumedu@kiumin.kr</span>
+      </address>
+      <p class="copy">COPYRIGHT © 2026 KIUMIN. ALL RIGHT RESERVED</p>
     </div>
   </div>
 </footer>
