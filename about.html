@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회사 소개 — (주)키움인</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)키움인">
+<meta property="og:title" content="회사 소개 | (주)키움인">
+<meta property="og:description" content="사람과 기관, 기업의 내일을 키웁니다">
+<meta property="og:image" content="https://kiumhub.kr/assets/og_kiumhub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kiumhub.kr/about.html">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
 <style>
 :root{
@@ -245,8 +255,26 @@ footer.rf{margin-top:100px}
 .s-ax .mark{background:var(--c)}   /* AX 아이콘도 그라데이션 말고 우리 칼라 보라 */
 </style>
 <style id="f-mail">.rf address a.f-mail{color:inherit;text-decoration:underline;text-underline-offset:3px}.rf address a.f-mail:hover{color:var(--c-plat,#4157C9)}</style>
+<style id="stat-icons">
+/* 12/01 형: 숫자 칸에 아이콘(세트1 — 바탕 없는 둥근 선), 색은 숫자와 같은 우리 칼라 그라데이션 */
+.stat-ic{display:block;width:40px;height:40px;margin-bottom:14px;fill:none;stroke:url(#statGrad);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:680px){.stat-ic{width:34px;height:34px;margin-bottom:10px}}
+</style>
+<style id="light-footer">
+/* 12/01 형: 허브 푸터만 남색 대신 위 바탕과 같은 아이보리 색. 위치·내용은 그대로 */
+footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid var(--line) !important}
+.rf .flogo{opacity:.85}
+.rf .f-sns-t,.rf .f-fam-t,.rf .copy{color:#8a8f9c}
+.rf .f-sns a{color:var(--ink);background:rgba(18,23,38,.06)}
+.rf .f-sns a.th:hover{background:#000;color:#fff}
+.rf .f-fam a,.rf .f-soon,.rf .f-links{color:var(--ink-2)}
+.rf .f-fam a:hover{color:#4157C9}
+.rf .f-links a.f-privacy{color:#4157C9}
+.rf address{color:var(--sub)}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="statGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A86E6"/><stop offset="1" stop-color="#9455E0"/></linearGradient></defs></svg>
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -346,10 +374,10 @@ footer.rf{margin-top:100px}
       <span class="kicker" data-reveal>KIUMIN IN NUMBERS</span>
       <h2 class="sec-title" id="num-h" data-reveal>숫자와 인증으로 보는 키움인</h2>
       <div class="glass stats" data-reveal>
-        <div class="stat"><strong data-count="2018" data-from="1990" data-plain>2018</strong><span>설립</span></div>
-        <div class="stat"><strong data-count="1853">1,853</strong><span>함께한 학교</span></div>
-        <div class="stat"><strong data-count="287105">287,105</strong><span>교육에 참여한 학생</span></div>
-        <div class="stat"><strong data-count="2673">2,673</strong><span>함께한 교사</span></div>
+        <div class="stat"><svg class="stat-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="30" rx="3"/><path d="M7 19h34M16 6v9M32 6v9M15 27h4M22 27h4M29 27h4M15 33h4M22 33h4"/></svg><strong data-count="2018" data-from="1990" data-plain>2018</strong><span>설립</span></div>
+        <div class="stat"><svg class="stat-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41h36M10 41V21l14-9 14 9v20M24 12V5l8 3-8 3M20 41v-9h8v9M15 25h4M29 25h4M15 32h4M29 32h4"/></svg><strong data-count="1853">1,853</strong><span>함께한 학교</span></div>
+        <div class="stat"><svg class="stat-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="6"/><path d="M6 40c0-7 5.4-12 12-12s12 5 12 12"/><circle cx="33" cy="18" r="5"/><path d="M31 28.4c1-.3 1.6-.4 2.5-.4 5.5 0 9.5 4.4 9.5 10"/></svg><strong data-count="287105">287,105</strong><span>교육에 참여한 학생</span></div>
+        <div class="stat"><svg class="stat-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="6" width="25" height="18" rx="2"/><path d="M24 13h12M24 18h8"/><circle cx="12" cy="20" r="5"/><path d="M3 42c0-6 4-11 9-11 3 0 5 1 7 3l6-6"/></svg><strong data-count="2673">2,673</strong><span>함께한 교사</span></div>
       </div>
       <ul class="trust" aria-label="인증·인정" data-reveal style="--d:.08s">
         <li>고용노동부 인증 사회적기업</li>
@@ -432,7 +460,7 @@ footer.rf{margin-top:100px}
 <footer class="rf">
   <div class="wrap">
     <div class="f-top">
-      <img class="flogo" src="assets/kiumin_logo_white.png" alt="KIUMIN" width="702" height="192">
+      <img class="flogo" src="assets/kiumin_logo.png" alt="KIUMIN" width="702" height="192">
       <div class="f-sns">
         <span class="f-sns-t">키움인 SNS</span>
         <a class="ig" href="https://www.instagram.com/kiuminedu" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
