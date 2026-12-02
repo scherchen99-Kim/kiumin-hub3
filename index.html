@@ -394,6 +394,10 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 .promo-video{max-width:800px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#EEF0F3;box-shadow:0 18px 40px rgba(18,23,38,.08)}
 .promo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 @media (max-width:560px){.promo{padding-top:32px}.promo-video{border-radius:16px}}
+
+/* 12/02: 큰 제목 삭제, 설명 글을 키우고 굵게 두 줄로 (이게 첫 화면 제목 역할) */
+.hub .hub-copy h1.hub-lead{white-space:normal;font-size:clamp(20px,2.1vw,30px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--ink-2);margin:0}
+@media (max-width:560px){.hub .hub-copy h1.hub-lead{font-size:18px}.hub .hub-copy h1.hub-lead br{display:none}}
 </style>
 </head>
 <body>
@@ -466,8 +470,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
       </div>
       </div>
       <div class="hub-copy">
-        <h1 id="hub-h" data-reveal style="--d:.08s">키움인의 모든 서비스, <span class="grad-text">한 곳에서</span> 연결합니다</h1>
-        <p class="hub-desc" data-reveal style="--d:.16s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시, AI 미디어까지 필요한 곳으로 바로 이동하세요.</p>
+        <h1 id="hub-h" class="hub-lead" data-reveal style="--d:.08s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시,<br>AI 미디어까지 필요한 곳으로 바로 이동하세요.</h1>
       </div>
     </div>
   </section>
