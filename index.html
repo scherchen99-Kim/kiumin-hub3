@@ -366,6 +366,10 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 @media (max-width:860px){.adj-cards{overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 10px;gap:10px;-webkit-overflow-scrolling:touch}.adj-cards li,.adj-cards li:nth-child(n){margin-left:0;transform:none;width:168px;scroll-snap-align:start}.adj-cat,.adj-tt{margin-right:11px !important}}
 @media (max-width:560px){.ad-journal{padding-top:14px}.adj{padding:22px 18px}}
 
+/* 12/02: 위 메뉴줄 아래 ~ KIUMIN FAMILY 표시까지 간격을 화면 높이와 상관없이 약 80px로 고정 (세로 가운데 정렬 대신 위에서부터) */
+@media (min-width:1025px){.hub{align-items:flex-start;padding-top:150px}}
+/* 12/02: 공+카드 묶음이 제목보다 오른쪽으로 치우쳐 보여 조금 왼쪽으로 (제목·설명은 그대로 가운데) */
+@media (min-width:1025px){.hub-grid > div:first-child,.hub-grid > .hub-right{transform:translateX(-28px)}}
 /* 12/02 시안: 공과 카드를 같은 높이에 나란히, 제목·설명은 그 아래 전체 폭에 한 줄씩 */
 .hub-grid{align-items:center !important}
 .hub-grid .net-spot{margin-bottom:0}
@@ -970,7 +974,10 @@ function init(host) {
     const phone = matchMedia('(max-width:560px)').matches;
     // 12/02: 큰 화면(1025px 이상)에서는 공을 카드 쪽(오른쪽)에 붙여 카드와 간격을 줄인다
     const wide = matchMedia('(min-width:1025px)').matches;
-    const cx = sr.left - hr.left + (phone ? sr.width / 2 : wide ? sr.width - sr.height / 2 : sr.height / 2), cy = sr.top - hr.top + sr.height / 2;
+    // 12/02: 큰 화면에서는 공의 세로 중심을 오른쪽 카드 4칸(패밀리 사이트 표시 제외)의 가운데에 맞춘다
+    const cardsBox = document.querySelector('.sites').getBoundingClientRect();
+    const cx = sr.left - hr.left + (phone ? sr.width / 2 : wide ? sr.width - sr.height / 2 : sr.height / 2);
+    const cy = wide ? cardsBox.top - hr.top + cardsBox.height / 2 : sr.top - hr.top + sr.height / 2;
     world.position.set((cx / w * 2 - 1) * halfW, (1 - cy / h * 2) * halfH, 0);
     world.scale.setScalar(rpx / (R * ppu));
   }
