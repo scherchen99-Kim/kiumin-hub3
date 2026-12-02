@@ -232,11 +232,11 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
 <style id="vivid">
 /* 11/30 형: 작업방판과 같은 선명한 색 + 카드 색 채움 + 그라데이션 글자 */
 :root{
-  --c-edu:#3A86E6; --c-plat:#4157C9; --c-event:#0BBA9F; --c-journal:#E2468E; --c-ax:#9455E0;   /* 11/30: 채도 낮춤, 플랫폼은 밝은 남색, 행사는 더 눌러서 */
-  --grad:linear-gradient(100deg,#3A86E6 0%,#9455E0 52%,#E2468E 100%);
+  --c-edu:#2747F5; --c-plat:#0E8CA8; --c-event:#D9467A; --c-journal:#7C3AED; --c-ax:#4F46E5;   /* 12/02 형: 원래 있던 색으로 전면 교체 (1_hub_before_색상공교체 기준) */
+  --grad:linear-gradient(100deg,#0891B2,#4F46E5 52%,#7C3AED);
 }
 .btn-grad{box-shadow:0 10px 28px rgba(139,61,240,.35)}
-.sites .site,.sites .site-wide{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,color-mix(in srgb,var(--c) 80%,#0b0b35) 100%) !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+.sites .site,.sites .site-wide{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 94%,#fff) 0%,color-mix(in srgb,var(--c) 90%,#0b0b35) 100%) !important;-webkit-backdrop-filter:none;backdrop-filter:none;
   border:1px solid color-mix(in srgb,var(--c) 70%,#fff) !important;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 15%,transparent),0 10px 28px color-mix(in srgb,var(--c) 30%,transparent)}
 .sites .site:hover,.sites .site.is-active{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,#fff),0 0 28px color-mix(in srgb,var(--c) 50%,transparent),0 22px 44px color-mix(in srgb,var(--c) 35%,transparent)}
 .sites .site::before{display:none}
@@ -299,7 +299,7 @@ footer.rf{margin-top:100px}
 .trust{justify-content:center}
 @media (min-width:1025px){.about p{white-space:nowrap}}
 </style>
-<style id="contact-tint">.contact{background:linear-gradient(135deg,rgba(58,134,230,.14),rgba(11,186,159,.09) 55%,rgba(148,85,224,.13))}</style>
+<style id="contact-tint">.contact{background:linear-gradient(135deg,rgba(39,71,245,.10),rgba(8,145,178,.09) 55%,rgba(124,58,237,.11))}</style>
 <style id="hub-center">
 /* 12/01 형: 버튼 두 개 뺀 만큼 왼쪽(공+제목)과 오른쪽 카드 묶음을 세로 가운데로 맞춤 */
 @media (min-width:1025px){.hub-grid{align-items:center}.hub-right{margin-top:0 !important}}
@@ -337,7 +337,54 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 .rf .f-links a.f-privacy{color:var(--c-plat)}
 .rf address{color:var(--sub)}
 </style>
-<style id="f-mail">.rf address a.f-mail{color:inherit;text-decoration:underline;text-underline-offset:3px}.rf address a.f-mail:hover{color:var(--c-plat,#4157C9)}</style>
+<style id="f-mail">.rf address a.f-mail{color:inherit;text-decoration:underline;text-underline-offset:3px}.rf address a.f-mail:hover{color:var(--c-plat,#4157C9)}
+/* 12/02: AX 칸 휴대폰 NEW 표시 */
+@media (max-width:560px){.sites .site.s-ax{grid-template-columns:44px 1fr auto}.sites .s-ax .badge{grid-area:arrow;align-self:start;min-height:24px;padding:0 9px;font-size:11px}}
+
+/* 12/02 시안: AI 온저널 광고 배너 — 분야별 기사 5개(기술·산업, 교육·문화, 에세이, 선도기업, 용어설명)
+   기준: 카드 크기 모두 같음(164px), 사진 2:1, 아래에 분야 이름·분야 설명(세 줄 칸), 누르면 그 분야 목록으로. 카드끼리 18px 겹치고, 겹치는 쪽(오른쪽)은 글자를 비워 가려지지 않게 */
+.ad-journal{padding:20px 0 0}
+.adj{display:flex;align-items:center;gap:24px;padding:22px 24px 22px 32px;border-radius:24px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.adj-txt{flex:none;width:200px;display:flex;flex-direction:column;gap:3px}
+.adj-logo{font-size:18px;font-weight:900;letter-spacing:-.02em;color:#000;margin-bottom:2px}
+.adj-txt strong{font-size:20px;letter-spacing:-.03em;line-height:1.35}
+.adj-d{font-size:13.5px;color:var(--sub)}
+.adj-cards{flex:1;display:flex;justify-content:center;list-style:none;margin:0;padding:6px 0}
+.adj-cards li{flex:none;width:164px;margin-left:-18px;position:relative}
+.adj-cards li:first-child{margin-left:0}
+.adj-cards li:nth-child(odd){transform:rotate(-1.6deg)}
+.adj-cards li:nth-child(even){transform:rotate(1.4deg) translateY(4px)}
+.adj-card{display:block;background:#fff;border:1px solid #E3E6EA;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px rgba(18,23,38,.10);transition:transform .25s,box-shadow .25s}
+.adj-cards li:hover{z-index:2}
+.adj-cards li:last-child .adj-cat,.adj-cards li:last-child .adj-tt{margin-right:11px}
+.adj-card:hover{transform:translateY(-6px);box-shadow:0 14px 26px rgba(18,23,38,.16)}
+.adj-card img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.adj-cat{display:block;margin:8px 26px 2px 11px;font-size:11px;font-weight:700;color:var(--sub)}
+.adj-tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 26px 11px 11px;font-size:12px;font-weight:700;line-height:1.4;height:4.2em;letter-spacing:-.02em;color:#000}
+.adj-btn{align-self:flex-start;margin-top:12px;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--c-journal);color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap;transition:filter .2s}.adj-btn:hover{filter:brightness(1.1)}
+@media (max-width:1200px){.adj{flex-wrap:wrap;padding:24px}.adj-txt{width:auto;flex:1 1 auto}.adj-cards{order:3;flex:1 1 100%;justify-content:flex-start}}
+@media (max-width:860px){.adj-cards{overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 10px;gap:10px;-webkit-overflow-scrolling:touch}.adj-cards li,.adj-cards li:nth-child(n){margin-left:0;transform:none;width:168px;scroll-snap-align:start}.adj-cat,.adj-tt{margin-right:11px !important}}
+@media (max-width:560px){.ad-journal{padding-top:14px}.adj{padding:22px 18px}}
+
+/* 12/02 시안: 공과 카드를 같은 높이에 나란히, 제목·설명은 그 아래 전체 폭에 한 줄씩 */
+.hub-grid{align-items:center !important}
+.hub-grid .net-spot{margin-bottom:0}
+.hub-copy{grid-column:1/-1;margin-top:8px;text-align:center}
+.hub .hub-copy h1{margin:0 0 10px;font-size:clamp(30px,3.4vw,48px);white-space:nowrap}
+.hub-copy .hub-desc{max-width:none}
+@media (max-width:1024px){.hub .hub-copy h1{white-space:normal}.hub-copy{order:2;margin-top:0}.hub-right{order:3}}
+@media (max-width:560px){.hub-copy{text-align:center}}
+
+/* 12/02 시안: 메뉴 카드 위아래 여백 늘림 + AX 칸 태그 3개 작게 한 줄 */
+@media (min-width:561px){.sites .site{padding-top:24px;padding-bottom:24px}}
+.sites .s-ax .ax-tags{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5px;max-width:none;margin:10px 0 0;padding:0;list-style:none}
+.sites .s-ax .ax-tags li{font-size:11.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap}
+@media (max-width:560px){.sites .site.s-ax{grid-template-areas:"mark k arrow" "mark h arrow" "mark p arrow" ". tags tags"}.sites .s-ax .ax-tags{grid-area:tags;flex-wrap:wrap;margin-top:8px}}
+
+/* 12/02: 원래 색 — AX 칸은 예전처럼 청록→남보라→보라 그라데이션 */
+.sites .site.s-ax{background:linear-gradient(135deg,#0891B2 0%,#4F46E5 55%,#7C3AED 100%) !important}
+.rec.s-ax .mark{background:linear-gradient(135deg,#0891B2 0%,#4F46E5 55%,#7C3AED 100%);box-shadow:0 8px 18px rgba(79,70,229,.3)}   /* 나에게 맞는 곳 찾기의 AX 아이콘도 그라데이션 */
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -372,8 +419,6 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
         <div class="net-spot">
           <div class="net-ball" aria-hidden="true"></div>
         </div>
-        <h1 id="hub-h" data-reveal style="--d:.08s">키움인의 모든 서비스,<br><span class="grad-text">한 곳에서</span> 연결합니다</h1>
-        <p class="hub-desc" data-reveal style="--d:.16s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시,<br>AI 미디어까지 필요한 곳으로 바로 이동하세요.</p>
       </div>
       <div class="hub-right">
         <span class="pill" data-reveal><b>KIUMIN FAMILY</b> (주)키움인 패밀리 사이트</span>
@@ -399,25 +444,20 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
           <p>교육박람회·진로박람회, Edu Camp&amp;Festa 기획과 운영</p>
           <span class="sr-only">(새 창)</span>
         </a>
-        <a class="site s-journal" data-node="3" data-glow data-reveal style="--d:.34s" href="https://www.aionjournal.com/" target="_blank" rel="noopener">
-          <div class="site-top"><span class="mark" aria-hidden="true">J</span><span class="arrow" aria-hidden="true">→</span></div>
-          <span class="site-k">MEDIA</span>
-          <h2>AI 온저널</h2>
-          <p>키움인이 발행하는 AI 전문 인터넷 신문</p>
-          <span class="sr-only">(새 창)</span>
-        </a>
-        <div class="site s-ax site-wide" data-node="4" data-glow data-reveal style="--d:.42s">
-          <div class="ax-body">
-            <div class="site-top"><span class="mark" aria-hidden="true">AX</span><span class="badge">NEW</span></div>
-            <span class="site-k">AI·AX JOB TRAINING</span>
-            <h2>AI·AX 직무교육</h2>
-            <p>기업 재직자를 위한 AI 활용·AX 전환 직무교육</p>
-          </div>
+        <div class="site s-ax" data-node="3" data-glow data-reveal style="--d:.34s">
+          <div class="site-top"><span class="mark" aria-hidden="true">AX</span><span class="badge">NEW</span></div>
+          <span class="site-k">AI·AX JOB TRAINING</span>
+          <h2>AI·AX 직무교육</h2>
+          <p>기업 재직자를 위한 AI 활용·AX 전환 직무교육</p>
           <ul class="ax-tags" aria-label="교육 대상">
             <li>중소기업 재직자</li><li>AI 업무 활용</li><li>AX 전환</li>
           </ul>
         </div>
       </div>
+      </div>
+      <div class="hub-copy">
+        <h1 id="hub-h" data-reveal style="--d:.08s">키움인의 모든 서비스, <span class="grad-text">한 곳에서</span> 연결합니다</h1>
+        <p class="hub-desc" data-reveal style="--d:.16s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시, AI 미디어까지 필요한 곳으로 바로 이동하세요.</p>
       </div>
     </div>
   </section>
@@ -500,6 +540,26 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
       </div>
     </div>
   </section>
+
+  <aside class="ad-journal" aria-label="AI 온저널 광고">
+    <div class="wrap">
+      <div class="adj">
+        <div class="adj-txt">
+          <span class="adj-logo">AIONJOURNAL</span>
+          <strong>AI 기술·산업·경제 흐름,<br>한눈에 읽으세요</strong>
+          <span class="adj-d">키움인이 발행하는 AI 전문 신문</span>
+          <a class="adj-btn" href="https://www.aionjournal.com/" target="_blank" rel="noopener">저널 보기<span class="sr-only">(새 창)</span></a>
+        </div>
+        <ul class="adj-cards" aria-label="AI 온저널 분야별 기사">
+          <li><a class="adj-card" href="https://www.aionjournal.com/news/articleList.html?sc_section_code=S1N1&amp;view_type=sm" target="_blank" rel="noopener"><img src="assets/hub/aion_tech.jpg" alt="" loading="lazy"><span class="adj-cat">기술·산업</span><span class="adj-tt">AI 신기술 발표와 반도체·빅테크 산업 흐름</span><span class="sr-only">(새 창)</span></a></li>
+          <li><a class="adj-card" href="https://www.aionjournal.com/news/articleList.html?sc_section_code=S1N2&amp;view_type=sm" target="_blank" rel="noopener"><img src="assets/hub/aion_edu.jpg" alt="" loading="lazy"><span class="adj-cat">교육·문화</span><span class="adj-tt">학교와 일상, 문화 속에서 달라지는 AI</span><span class="sr-only">(새 창)</span></a></li>
+          <li><a class="adj-card" href="https://www.aionjournal.com/news/articleList.html?sc_section_code=S1N3&amp;view_type=sm" target="_blank" rel="noopener"><img src="assets/hub/aion_essay.jpg" alt="" loading="lazy"><span class="adj-cat">에세이</span><span class="adj-tt">AI 시대의 쟁점을 깊이 있게 읽는 칼럼</span><span class="sr-only">(새 창)</span></a></li>
+          <li><a class="adj-card" href="https://www.aionjournal.com/news/articleList.html?sc_section_code=S1N5&amp;view_type=sm" target="_blank" rel="noopener"><img src="assets/hub/aion_company.jpg" alt="" loading="lazy"><span class="adj-cat">선도기업</span><span class="adj-tt">국내외 AI 선도기업의 기술과 전략</span><span class="sr-only">(새 창)</span></a></li>
+          <li><a class="adj-card" href="https://www.aionjournal.com/news/articleList.html?sc_section_code=S1N4&amp;view_type=sm" target="_blank" rel="noopener"><img src="assets/hub/aion_term.jpg" alt="" loading="lazy"><span class="adj-cat">용어설명</span><span class="adj-tt">어려운 AI 용어를 쉽게 풀어 정리</span><span class="sr-only">(새 창)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
 </main>
 
 <footer class="rf">
@@ -724,7 +784,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
    - '동작 줄이기' 설정이면 저절로 돌지 않는다. Three.js를 못 불러와도 페이지는 그대로 동작한다. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const SITE_COLORS = ['#3A86E6', '#4157C9', '#0BBA9F', '#E2468E', '#9455E0'];   /* 11/30: 작업방판과 같은 선명한 색 */
+const SITE_COLORS = ['#2747F5', '#0E8CA8', '#D9467A', '#4F46E5'];   /* 12/02: AI 온저널 공 뺌 (교육·플랫폼·행사·AX) */
 const BALL_R = 0.15, DEPTH_NEAR = 1.4, DEPTH_FAR = 0.6, GROW = 1.6;
 const SPOKE_COLOR = new THREE.Color('#4A5063'), SPOKE_OPACITY = 0.9;
 
@@ -768,7 +828,7 @@ function init(host) {
   world.add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), new THREE.MeshBasicMaterial({ color: '#121726' })));
 
   /* 색 공 5개 (위·왼쪽·오른쪽·아래·뒤로 고르게) */
-  const balls = [[0.15, 0.95, 0.25], [-0.9, 0.2, 0.4], [0.85, -0.1, 0.5], [-0.2, -0.9, -0.4], [0.3, 0.25, -0.92]]
+  const balls = [[0.15, 0.95, 0.25], [-0.9, 0.2, 0.4], [0.85, -0.1, 0.5], [-0.1, -0.85, -0.5]]
     .map(v => new THREE.Vector3(...v).normalize().multiplyScalar(R))
     .map((p, i) => {
       const color = new THREE.Color(SITE_COLORS[i]);
@@ -908,7 +968,9 @@ function init(host) {
     const rpx = sr.height / 2 * 0.96;                              // 자리 높이를 거의 꽉 채운다
     // 휴대폰(560px 이하)에서는 가운데, 그보다 넓으면 왼쪽에 붙인다
     const phone = matchMedia('(max-width:560px)').matches;
-    const cx = sr.left - hr.left + (phone ? sr.width / 2 : sr.height / 2), cy = sr.top - hr.top + sr.height / 2;
+    // 12/02: 큰 화면(1025px 이상)에서는 공을 카드 쪽(오른쪽)에 붙여 카드와 간격을 줄인다
+    const wide = matchMedia('(min-width:1025px)').matches;
+    const cx = sr.left - hr.left + (phone ? sr.width / 2 : wide ? sr.width - sr.height / 2 : sr.height / 2), cy = sr.top - hr.top + sr.height / 2;
     world.position.set((cx / w * 2 - 1) * halfW, (1 - cy / h * 2) * halfH, 0);
     world.scale.setScalar(rpx / (R * ppu));
   }
