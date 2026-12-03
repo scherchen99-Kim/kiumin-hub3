@@ -394,6 +394,12 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 /* 12/02: 홍보 영상 (나에게 맞는 곳 찾기 위). 유튜브 없이 직접 재생, 누르면 소리와 함께 재생 */
 .promo{padding:56px 0 0}
 .promo-video{max-width:800px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#EEF0F3;box-shadow:0 18px 40px rgba(18,23,38,.08)}
+.promo-video{position:relative}
+.promo-sound{position:absolute;inset:0 0 72px 0;display:flex;align-items:flex-start;justify-content:flex-end;border:0;padding:0;background:transparent;cursor:pointer;font:inherit}
+.promo-sound[hidden]{display:none}
+.promo-sound span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#121726;font-size:16px;font-weight:700;margin:16px;box-shadow:0 4px 14px rgba(18,23,38,.18)}
+.promo-sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promo-sound:focus-visible span{outline:3px solid #2747F5;outline-offset:2px}
 .promo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 @media (max-width:560px){.promo{padding-top:32px}.promo-video{border-radius:16px}}
 
@@ -483,6 +489,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
         <video id="promoVideo" controls preload="auto" playsinline>
           <source src="assets/hub/kiumin_promo_v3.mp4" type="video/mp4">
         </video>
+        <button type="button" class="promo-sound" id="promoSound" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>소리 켜기</span></button>
       </div>
     </div>
   </section>
@@ -1086,8 +1093,8 @@ function init(host) {
 /* 홍보 영상: 화면에 보이면 소리와 함께 재생. 브라우저가 소리를 막으면 무음으로 재생하고,
    방문자가 화면을 처음 누르는 순간 소리를 켬. 사용자가 직접 멈추거나 소리를 끄면 그대로 둠 */
 (function () {
-  var v = document.getElementById('promoVideo');
-  if (!v || !('IntersectionObserver' in window)) return;
+  var v = document.getElementById('promoVideo'), b = document.getElementById('promoSound');
+  if (!v || !b || !('IntersectionObserver' in window)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var seen = false, byUs = false, userPaused = false, trying = false, autoMuted = false;
   function done() { trying = false; }
@@ -1098,6 +1105,7 @@ function init(host) {
     p.then(done, function (e) {
       if (e && e.name === 'NotAllowedError' && !v.muted) {
         autoMuted = true;
+        b.hidden = false;
         v.muted = true;
         var q = v.play();
         if (q && q.then) q.then(done, done); else done();
@@ -1115,12 +1123,14 @@ function init(host) {
   function unmute(e) {
     if (!autoMuted || e.target === v) return;
     autoMuted = false;
+    b.hidden = true;
     v.muted = false;
+    if (seen && v.paused && !v.ended) v.play();
   }
   ['click', 'keydown', 'touchend'].forEach(function (t) {
     document.addEventListener(t, unmute, { passive: true });
   });
-  v.addEventListener('volumechange', function () { if (!v.muted) autoMuted = false; });
+  v.addEventListener('volumechange', function () { if (!v.muted) { autoMuted = false; b.hidden = true; } });
   v.addEventListener('pause', function () {
     if (byUs) { byUs = false; return; }
     if (seen && !trying && !v.ended && !document.hidden) userPaused = true;
