@@ -480,8 +480,8 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
   <section class="promo" id="promo" aria-label="키움인 홍보 영상">
     <div class="wrap">
       <div class="promo-video" data-reveal>
-        <video controls preload="metadata" playsinline poster="assets/hub/kiumin_promo_poster.jpg">
-          <source src="assets/hub/kiumin_promo.mp4" type="video/mp4">
+        <video id="promoVideo" controls muted preload="auto" playsinline>
+          <source src="assets/hub/kiumin_promo_v2.mp4" type="video/mp4">
         </video>
       </div>
     </div>
@@ -1080,6 +1080,36 @@ function init(host) {
     function legacy(){var t=document.createElement('textarea');t.value=mail;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){}t.remove();if(ok)done();}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(mail).then(done,legacy);}else{legacy();}
   });
+})();
+</script>
+<script>
+/* 홍보 영상: 화면에 보이면 재생, 벗어나면 멈춤. 사용자가 직접 멈추면 다시 자동 재생하지 않음 */
+(function () {
+  var v = document.getElementById('promoVideo');
+  if (!v || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var seen = false, byUs = false, userPaused = false;
+  function sync() {
+    if (seen && window.scrollY > 0) {
+      if (v.paused && !userPaused && !v.ended) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } else if (!v.paused) {
+      byUs = true;
+      v.pause();
+    }
+  }
+  v.addEventListener('pause', function () {
+    if (byUs) { byUs = false; return; }
+    if (seen && !v.ended && !document.hidden) userPaused = true;
+  });
+  v.addEventListener('play', function () { userPaused = false; });
+  new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].intersectionRatio >= 0.5;
+    sync();
+  }, { threshold: [0, 0.5] }).observe(v);
+  window.addEventListener('scroll', sync, { passive: true });
 })();
 </script>
 </body>
