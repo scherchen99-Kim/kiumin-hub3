@@ -279,6 +279,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
 .sites .site:hover .arrow,.sites .site.is-active .arrow{background:#fff !important;color:var(--c) !important;border-color:#fff !important}
 .sites .ax-tags li{background:rgba(255,255,255,.16) !important;border-color:rgba(255,255,255,.4) !important;color:#fff}
 .sites .badge{background:#fff !important;color:var(--c-ax) !important}
+.sites .s-ax .badge{background:rgba(30,14,90,.55) !important;color:#fff !important}   /* 12/04 형: 흰 바탕이면 아이콘처럼 보여서 진한 바탕+흰 글자 */
 </style>
 <style id="rf-footer">
 /* 12/01 형: 우리(작업방판) 남색 바닥글 */
@@ -424,6 +425,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 .promo{padding:56px 0 0}
 .promo-video{max-width:800px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#EEF0F3;box-shadow:0 18px 40px rgba(18,23,38,.08)}
 .promo-video{position:relative}
+#promo .lead + .promo-video{margin-top:36px}   /* 12/04 형: 홍보 영상 제목 아래 간격 */
 .promo-sound{position:absolute;inset:0 0 72px 0;display:flex;align-items:flex-start;justify-content:flex-end;border:0;padding:0;background:transparent;cursor:pointer;font:inherit}
 .promo-sound[hidden]{display:none}
 .promo-sound span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#121726;font-size:16px;font-weight:700;margin:16px;box-shadow:0 4px 14px rgba(18,23,38,.18)}
@@ -720,9 +722,12 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
     </div>
   </section>
 
-  <section class="promo" id="promo" aria-label="키움인 홍보 영상">
+  <section class="promo" id="promo" aria-labelledby="promo-h">
     <div class="wrap">
-      <div class="promo-video" data-reveal>
+      <span class="kicker" data-reveal>PROMO VIDEO</span>
+      <h2 class="sec-title" id="promo-h" data-reveal style="--d:.06s">홍보 영상</h2>
+      <p class="lead" data-reveal style="--d:.12s">온라인에서 배우고, 현장에서 완성하는 AI 교육</p>
+      <div class="promo-video" data-reveal style="--d:.18s">
         <video id="promoVideo" controls preload="auto" playsinline>
           <source src="assets/hub/kiumin_promo_v3.mp4" type="video/mp4">
         </video>
@@ -731,7 +736,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
     </div>
   </section>
 
-  <section class="sec" id="finder" aria-labelledby="finder-h" style="padding-top:40px">
+  <section class="sec" id="finder" aria-labelledby="finder-h" style="padding-top:120px">
     <div class="wrap">
       <span class="kicker" data-reveal>FIND YOUR WAY</span>
       <h2 class="sec-title" id="finder-h" data-reveal style="--d:.06s">나에게 맞는 곳 찾기</h2>
