@@ -690,6 +690,55 @@ document.addEventListener('DOMContentLoaded', function () {
 .hero .btn-sky:hover{transform:translateY(-2px)}
 .hero .btn-sky{--c:#9B7BFF}
 </style>
+<style id="teal-plat">
+/* 12/04 형: 플랫폼 페이지 색 = 허브 플랫폼 카드 청록(#0E8CA8 계열)으로 전면 교체 (보라 → 청록) */
+:root{--sky:#0E8CA8;--line:#D6E9EE}
+.hero{background:linear-gradient(160deg,#2389A5 0%,#18748F 45%,#0E5873 100%)}
+.hero::before{background:radial-gradient(1100px 700px at 100% 100%,rgba(2,30,42,.85),transparent 70%),radial-gradient(900px 560px at 90% 0%,rgba(4,42,58,.6),transparent 65%),radial-gradient(600px 400px at 10% 110%,rgba(6,60,82,.7),transparent 60%)}
+.hero .eyebrow{color:#B5E4EF}
+.hero .eyebrow::before{background:#B5E4EF}
+.hero h1 em{color:#BFEAF3}
+.who-card span,.grad-txt,.hd.m-open .hd-nav a.m-only .m-grad{background:linear-gradient(135deg,#2389A5,#0E5873);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-alt,.cta{background:#EEF7F9}
+.who-card,.who-card:nth-child(n){background:#EEF7F9}
+.sec-who .who-card,.sec-who .who-card:nth-child(n){background:#fff}
+.step::before{color:#0E7F99}
+.chips a,.chips a:hover{color:#0E7F99}
+.chips a::after,.chips a:hover::after{background:#0E7F99}
+.btn-sky,.cta .btn-sky,.btn-sky:hover,.cta .btn-sky:hover{background:linear-gradient(135deg,#2389A5 0%,#0E5873 100%);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 30px rgba(14,140,168,.45)}
+.to-top:hover{background:#0E8CA8}
+.btn-ghost,.btn-ghost:hover{color:#BFEAF3;border-color:rgba(191,234,243,.75)}
+.btn-sky,.btn-ghost,.btn-hub{--c:#7FD3E6}
+.cta .btn-sky{--c:#0B4A5E}
+.cta .btn-sky::after{background:radial-gradient(170px circle at var(--mx,20%) var(--my,0%),#1A86A3 0%,var(--c) 30%,color-mix(in srgb,var(--c) 70%,transparent) 60%,color-mix(in srgb,var(--c) 25%,transparent) 85%)}
+.hero .btn-sky,.hero .btn-sky:hover{color:#0E6F8C !important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(4,40,55,.45),0 0 28px rgba(191,234,243,.45) !important}
+.hero .btn-sky .ext{color:#0E6F8C}
+.hero .btn-sky{--c:#7FD3E6}
+.g-ic,.who-ic,.stat-ic{background:#E3F1F5}
+.ic.hit .ic-box{background:#E3F3F7;box-shadow:0 0 0 .35cqw rgba(14,140,168,.18)}
+.ic.hit svg{stroke:#0E7F99}
+.cursor::after{background:rgba(14,140,168,.4)}
+.lt-screen{box-shadow:0 0 0 1.5px #2A2F44 inset,0 40px 80px rgba(4,40,55,.45)}
+.lt-base{box-shadow:0 18px 30px rgba(4,40,55,.35)}
+/* 12/04 형: 분야는 칸 대신 선으로 구분 */
+.groups{gap:0}
+.group{border:0;border-radius:0;background:transparent;padding:28px 0;border-top:1px solid var(--line)}
+.group:last-child{border-bottom:1px solid var(--line)}
+/* 12/04 형: 키움인 패밀리 버튼은 빛 효과 없이 색만 바뀜 (남색 → 청록) */
+.btn-hub::after{display:none}
+.btn-hub{transition:background .25s,border-color .25s}
+.btn-hub:hover,.btn-hub:focus-visible{background:#0E8CA8;border-color:#0E8CA8;color:#fff;transform:none;box-shadow:0 8px 20px rgba(0,29,91,.25)}
+/* 12/04 형: 남색(제목·숫자·버튼)도 메인 청록 계열로 */
+:root{--navy:#0D6680;--navy-2:#0E8CA8}
+.btn-hub{background:#0D6680}
+.hd.is-scrolled .btn-hub{border-color:#0D6680}
+.to-top{background:#0D6680}
+.to-top:hover{background:#0E8CA8}
+/* 푸터도 같은 청록 */
+footer.rf{background:linear-gradient(160deg,#18748F 0%,#0E5873 100%)}
+.rf,.rf .copy,.rf .f-sns-t{color:#D3E9EF}
+.rf .f-fam a:hover,.rf .f-links a.f-privacy{color:#A8E6F3}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
