@@ -368,6 +368,13 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 .rf .f-links a.f-privacy{color:var(--c-plat)}
 .rf address{color:var(--sub)}
 </style>
+<style id="accent-blue">/* 12/04 형: 청록 포인트색 → 공 파란색(#2747F5). 플랫폼 카드·공 색은 그대로 */
+:root{--indigo:#2747F5}
+.tab[aria-selected="true"]{color:#2747F5}
+.ct-links a:hover{background:#2747F5}
+.rf .f-fam a:hover,.rf .f-links a.f-privacy{color:#2747F5}
+.rf address a.f-mail:hover{color:#2747F5 !important}
+</style>
 <style id="f-mail">.rf address a.f-mail{color:inherit;text-decoration:underline;text-underline-offset:3px}.rf address a.f-mail:hover{color:var(--c-plat,#4157C9)}
 /* 12/02: AX 칸 휴대폰 NEW 표시 */
 @media (max-width:560px){.sites .site.s-ax{grid-template-columns:44px 1fr auto}.sites .s-ax .badge{grid-area:arrow;align-self:start;min-height:24px;padding:0 9px;font-size:11px}}
