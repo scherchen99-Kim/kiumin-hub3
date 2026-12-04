@@ -274,6 +274,16 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 .rf .f-links a.f-privacy{color:#4157C9}
 .rf address{color:var(--sub)}
 </style>
+<style id="menu-en">
+/* 12/04 형: 위 메뉴를 개인정보처리방침 페이지처럼 한글 아래 영문 + 사이 세로줄로 통일 (밝은 머리줄에 맞춘 색) */
+.gnb{gap:0;align-items:center}
+.gnb a{position:relative;flex-direction:column;justify-content:center;gap:3px;line-height:1.15;padding:0 24px;border-radius:0;background:none!important;box-shadow:none!important;transition:color .2s}
+.gnb a + a::before{content:"";position:absolute;left:0;top:50%;width:1px;height:28px;transform:translateY(-50%);background:rgba(18,23,38,.18)}
+.gnb .ko{font-size:15px;font-weight:700}
+.gnb .en{font-size:8px;font-weight:300;letter-spacing:.16em;color:var(--ink-2);opacity:.55}
+.gnb a:hover,.gnb a[aria-current="page"]{color:#2747F5}
+.gnb a:hover .en,.gnb a[aria-current="page"] .en{color:#2747F5;opacity:1}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="statGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A86E6"/><stop offset="1" stop-color="#9455E0"/></linearGradient></defs></svg>
@@ -285,10 +295,10 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
     <div class="hd">
       <a class="logo" href="./" aria-label="키움인 처음으로"><img src="assets/kiumin_logo.png" alt="Kiumin" width="702" height="192"></a>
       <nav class="gnb" aria-label="주메뉴">
-        <a href="./#top">패밀리 사이트</a>
-        <a href="./#promo">홍보 영상</a>
-        <a href="./#finder">맞춤 안내</a>
-        <a href="about.html" aria-current="page">회사 소개</a>
+        <a href="./#top"><span class="ko">패밀리 사이트</span><span class="en">FAMILY SITES</span></a>
+        <a href="./#promo"><span class="ko">홍보 영상</span><span class="en">PROMO VIDEO</span></a>
+        <a href="./#finder"><span class="ko">맞춤 안내</span><span class="en">FIND YOUR WAY</span></a>
+        <a href="about.html" aria-current="page"><span class="ko">회사 소개</span><span class="en">ABOUT US</span></a>
       </nav>
       <a class="hd-cta" href="#contact">문의하기</a>
       <button class="menu-toggle" type="button" aria-controls="m-panel" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
