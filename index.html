@@ -169,6 +169,7 @@ section{scroll-margin-top:96px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;border-radius:20px;background:rgba(18,23,38,.04)}
 .tab{min-height:52px;border:0;border-radius:16px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--sub);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
 .tab:hover{color:var(--ink)}
+.tabs .tab{font-size:18px}   /* 12/04 형: 탭 글자 키움 (16→18) */
 .tab[aria-selected="true"]{background:#fff;color:var(--c-plat);box-shadow:0 6px 16px rgba(18,23,38,.08)}
 .panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;padding:34px 30px 30px}
 .panel[hidden]{display:none}
@@ -250,7 +251,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:44px 0 56px;col
   .ax-tags{justify-content:flex-start;max-width:none}
   .sec{padding:72px 0}
   .tabs{grid-template-columns:repeat(2,1fr)}
-  .tab{font-size:15px}
+  .tabs .tab{font-size:16px}
   .panel{padding:24px 12px 14px}
   .panel h3{font-size:20px}
   .rec{gap:12px;padding:12px}
@@ -416,7 +417,8 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 
 /* 12/02: 원래 색 — AX 칸은 예전처럼 청록→남보라→보라 그라데이션 */
 .sites .site.s-ax{background:linear-gradient(135deg,#0891B2 0%,#4F46E5 55%,#7C3AED 100%) !important}
-.rec.s-ax .mark{background:linear-gradient(135deg,#0891B2 0%,#4F46E5 55%,#7C3AED 100%);box-shadow:0 8px 18px rgba(79,70,229,.3)}   /* 나에게 맞는 곳 찾기의 AX 아이콘도 그라데이션 */
+.rec.s-ax .mark{background:linear-gradient(135deg,#2E6BFF 0%,#8B3DFF 55%,#E62BAE 100%);box-shadow:0 8px 18px rgba(139,61,255,.3)}   /* 12/04 형: 위 AX 카드와 같은 파랑-보라-분홍 */
+.rec.s-ax{--c:#8B3DFF}   /* 나에게 맞는 곳 찾기의 AX 아이콘도 그라데이션 */
 
 /* 12/02: 홍보 영상 (나에게 맞는 곳 찾기 위). 유튜브 없이 직접 재생, 누르면 소리와 함께 재생 */
 .promo{padding:56px 0 0}
