@@ -433,6 +433,180 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
 /* 12/02: 큰 제목 삭제, 설명 글을 키우고 굵게 두 줄로 (이게 첫 화면 제목 역할) */
 .hub .hub-copy h1.hub-lead{white-space:normal;font-size:clamp(20px,2.1vw,30px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--ink-2);margin:0}
 @media (max-width:560px){.hub .hub-copy h1.hub-lead{font-size:18px}.hub .hub-copy h1.hub-lead br{display:none}}
+
+/* 12/04 시안: 공 90%, 큰 제목 KIUMIN FAMILY HUB SITE + 설명 작게, 그 아래 최신 프로젝트 3개 한 줄 로테이션 */
+.net-ball{height:clamp(317px,45.5vh,436px)}
+@media (max-width:560px){.net-ball{height:257px}}
+.hub .hub-copy h1.hub-title{margin:0 0 12px;font-size:clamp(34px,4.4vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:var(--ink);white-space:normal}
+.hub .hub-copy p.hub-lead{max-width:none;margin:0;font-size:clamp(16px,1.35vw,20px);font-weight:500;line-height:1.6;color:var(--ink-2)}
+@media (max-width:560px){.hub .hub-copy h1.hub-title{font-size:25px}.hub .hub-copy p.hub-lead{font-size:15px}.hub .hub-copy p.hub-lead br{display:none}}
+.news{grid-column:1/-1;margin-top:44px;overflow:hidden;order:4}
+.news-track{display:flex;gap:28px;will-change:transform}
+.news-item{flex:0 0 calc((100% - 56px)/3);min-width:0;color:var(--ink);text-decoration:none}
+.news-item .ph{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#EEF0F3}
+.news-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.news-item:hover img{transform:scale(1.03)}
+.news-item small{display:block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.16em;color:#0891B2}
+.news-item h3{margin:6px 0 4px;font-size:clamp(17px,1.4vw,21px);font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news-item h3 i{font-style:normal}
+.news-item p{margin:0;font-size:15px;color:var(--ink-3,#6B7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news-item:focus-visible{outline:3px solid #2747F5;outline-offset:4px;border-radius:14px}
+@media (max-width:860px){.news-track{gap:16px}.news-item{flex-basis:78%}}
+/* 12/04 형: 카드 뒤 뿌연 색 그림자(후광) 없앰. 평소엔 그림자 없음, 마우스 올릴 때 안쪽 효과만 */
+.sites .site,.sites .site-wide{box-shadow:none !important}
+.sites .site:hover,.sites .site.is-active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.22),
+             inset 0 0 46px 6px color-mix(in srgb,var(--c) 70%,#0b0b35) !important}
+/* 12/04 형: 제목·설명을 공 바로 아래(왼쪽 칸)로. FAMILY만 예전 그라데이션 */
+.hub-grid .hub-copy{grid-column:auto;margin-top:6px;text-align:center}
+.hub .hub-copy h1.hub-title{font-size:clamp(28px,3vw,46px);white-space:nowrap;margin-bottom:10px}
+.hub .hub-copy h1.hub-title .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub .hub-copy p.hub-lead{font-size:clamp(15px,1.15vw,18px)}
+@media (max-width:560px){.hub .hub-copy h1.hub-title{font-size:25px;white-space:normal}}
+/* 12/04 형: 최신 프로젝트 3개가 카드 아래 긴 칸 한 자리에서 번갈아 나옴 (사진 왼쪽, 글 오른쪽) */
+.hub-right .news{grid-column:auto;margin-top:14px;position:relative;height:118px;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.hub-right .news-track{display:block;height:100%}
+.hub-right .news-item{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:20px;padding:12px 24px 12px 12px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.hub-right .news-item.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.hub-right .news-item .ph{grid-row:1/4;height:94px;aspect-ratio:16/9;border-radius:12px}
+.hub-right .news-item small{margin:0;font-size:11px;letter-spacing:.14em;align-self:end}
+.hub-right .news-item h3{margin:2px 0;font-size:17px}
+.hub-right .news-item p{font-size:13.5px;align-self:start}
+.hub-right .news-item:focus-visible{outline-offset:-3px;border-radius:20px}
+@media (max-width:560px){.hub-right .news{height:96px}.hub-right .news-item{column-gap:12px;padding:10px 14px 10px 10px}.hub-right .news-item .ph{height:76px}.hub-right .news-item h3{font-size:14.5px}.hub-right .news-item p{font-size:12px}}
+/* 12/04 형: 왼쪽(공+제목)과 오른쪽(카드+프로젝트) 위아래 끝을 맞춤. 공 자리가 남는 높이를 채운다 */
+@media (min-width:1025px){
+  .hub-grid{align-items:stretch !important}
+  .hub-grid > div:first-child{display:flex;flex-direction:column}
+  .hub-grid > div:first-child .net-spot{flex:1 1 auto;display:flex;min-height:0}
+  .hub-grid > div:first-child .net-ball{height:auto;flex:1 1 auto;min-height:200px}
+  .hub-grid .hub-copy{margin-top:4px}
+}
+/* 12/04 형: 최신 프로젝트 칸 왼쪽에 제목 — 위 카드처럼 아이콘 아래 WHAT'S NEW (카드 영문 라벨과 같은 서체) */
+.hub-right .news{display:flex}
+.news-head{flex:none;width:132px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 0 0 20px;border-right:1px solid var(--line)}
+.news-mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--grad)}
+.news-mark svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.news-k{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ink);white-space:nowrap}
+.hub-right .news-track{position:relative;flex:1 1 auto;min-width:0}
+.hub-right .news-item{padding-left:16px}
+@media (max-width:560px){.news-head{width:96px;padding-left:12px;gap:6px}.news-mark{width:32px;height:32px;border-radius:11px}.news-mark svg{width:18px;height:18px}.news-k{font-size:10px;letter-spacing:.1em}.hub-right .news-item{padding-left:10px}.hub-right .news-item .ph{height:60px}}
+.news-head{width:116px}
+.hub-right .news-item .ph{height:86px}
+.hub-right .news-item h3{font-size:16px;line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 12/04 형: 사진은 오른쪽, 글은 가운데 */
+.hub-right .news-item{grid-template-columns:1fr auto;padding:12px 12px 12px 20px}
+.hub-right .news-item .ph{grid-column:2;grid-row:1/4}
+.hub-right .news-item small,.hub-right .news-item h3,.hub-right .news-item p{grid-column:1}
+@media (max-width:560px){.news-head{width:88px;padding-left:12px}.news-k{font-size:9.5px;letter-spacing:.08em}.hub-right .news-item{padding:10px 10px 10px 12px;column-gap:10px}.hub-right .news-item .ph{height:62px}.hub-right .news-item small{font-size:9.5px;letter-spacing:.1em}.hub-right .news-item h3{font-size:13.5px}.hub-right .news-item p{font-size:11.5px}}
+/* 12/04 형: 흰 바탕이 허전해서 짙은 남색 바탕 + 흰 글자 (위 카드처럼 흰 아이콘 칸) */
+.hub-right .news{background:linear-gradient(120deg,#1B2140 0%,#121726 100%);border-color:#121726}
+.news-head{border-right-color:rgba(255,255,255,.14)}
+.news-mark{background:#fff}
+.news-mark svg{stroke:#4F46E5}
+.news-k{color:rgba(255,255,255,.88)}
+.hub-right .news-item{color:#fff}
+.hub-right .news-item small{color:#67D3EA}
+.hub-right .news-item p{color:rgba(255,255,255,.7)}
+.hub-right .news-item:focus-visible{outline-color:#fff}
+/* 12/04 형: 칸은 그대로, 안쪽만 반응 — 바탕이 살짝 밝아지고 안쪽 빛 테두리, 사진 살짝 확대 */
+.hub-right .news{transition:box-shadow .4s ease,background .4s ease}
+.hub-right .news:hover,.hub-right .news.is-active{background:linear-gradient(120deg,#26305C 0%,#161C33 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 40px rgba(103,211,234,.12)}
+.hub-right .news:hover .news-item.on img,.hub-right .news.is-active .news-item.on img{transform:scale(1.06)}
+.hub-right .news-item h3 i{display:inline-block;transition:transform .3s}
+.hub-right .news:hover .news-item.on h3 i,.hub-right .news.is-active .news-item.on h3 i{transform:translateX(4px)}
+.hub-right .news{margin-top:0}   /* 12/04 형: 카드끼리 간격(12px)과 같게 */
+/* 12/04 형: 칸 남색을 5번째 공 남색(#2E3A78)과 같은 색으로 */
+.hub-right .news{background:#2E3A78;border-color:#2E3A78}
+.hub-right .news:hover,.hub-right .news.is-active{background:#36448A}
+/* 12/04 형: 제목 옆 › 대신 위 카드와 같은 동그라미 화살표 (글과 사진 사이) */
+.hub-right .news-item{grid-template-columns:1fr auto auto}
+.hub-right .news-item .ph{grid-column:3}
+.hub-right .news-item .arrow{grid-column:2;grid-row:1/4;align-self:center;background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.hub-right .news:hover .news-item.on .arrow,.hub-right .news.is-active .news-item.on .arrow{background:#fff;color:#2E3A78;border-color:#fff;transform:rotate(-45deg)}
+@media (max-width:560px){.hub-right .news-item .arrow{display:none}.hub-right .news-item{grid-template-columns:1fr auto}.hub-right .news-item .ph{grid-column:2}}
+@media (min-width:561px){.hub-right .news-item{column-gap:14px}.hub-right .news-item .arrow{width:32px;height:32px}.hub-right .news-item .ph{height:80px}.hub-right .news-item h3{font-size:15.5px}}
+/* 12/04 형: 정렬 정리 — WHAT'S NEW 두 줄, 화살표는 맨 위(라벨 줄 오른쪽), 제목 크게, 모두 같은 위아래 기준선 */
+.news-head{width:112px;padding-left:22px;gap:10px;justify-content:center}
+.news-k{font-size:15px;font-weight:800;line-height:1.15;letter-spacing:.06em;white-space:normal}
+.hub-right .news-item{grid-template-columns:1fr auto auto;grid-template-rows:auto auto auto;align-items:center;align-content:center;column-gap:16px;row-gap:0;padding:14px 14px 14px 22px}
+.hub-right .news-item small{grid-column:1;grid-row:1;align-self:center}
+.hub-right .news-item .arrow{grid-column:2;grid-row:1;align-self:center;width:30px;height:30px;font-size:14px}
+.hub-right .news-item h3{grid-column:1/3;grid-row:2;margin:4px 0 2px;font-size:19px;line-height:1.3;-webkit-line-clamp:1}
+.hub-right .news-item p{grid-column:1/3;grid-row:3;align-self:start}
+.hub-right .news-item .ph{grid-column:3;grid-row:1/4;height:90px;align-self:center}
+@media (max-width:560px){.news-head{width:80px;padding-left:12px;gap:6px}.news-k{font-size:11px}.hub-right .news-item{padding:10px 10px 10px 12px;column-gap:10px}.hub-right .news-item .arrow{display:none}.hub-right .news-item h3{font-size:14px;-webkit-line-clamp:2}.hub-right .news-item .ph{height:62px}}
+@media (min-width:561px){.hub-right .news-item .ph{aspect-ratio:4/3;height:90px}.hub-right .news-item h3{font-size:18px}.news-head{width:106px}}
+/* 12/04 형: 구분선 없애고 사진을 WHAT'S NEW 바로 옆(왼쪽)으로 */
+.news-head{border-right:0}
+.hub-right .news-item{grid-template-columns:auto 1fr auto;padding-left:6px}
+.hub-right .news-item .ph{grid-column:1;grid-row:1/4}
+.hub-right .news-item small{grid-column:2}
+.hub-right .news-item .arrow{grid-column:3}
+.hub-right .news-item h3,.hub-right .news-item p{grid-column:2/4}
+@media (max-width:560px){.hub-right .news-item{grid-template-columns:auto 1fr;padding-left:4px}}
+.hub-right .news-item .arrow{width:36px;height:36px;font-size:16px}   /* 위 카드 화살표와 같은 크기 */
+/* 12/04 형: 카드 4개 + WHAT'S NEW 칸 — 테두리 없애고 약한 그림자 (마우스 올렸을 때 안쪽 효과는 그대로) */
+.sites .site,.sites .site-wide,.hub-right .news{border:0 !important;box-shadow:0 6px 18px rgba(18,23,38,.08) !important}
+.sites .site:hover,.sites .site.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 46px 6px color-mix(in srgb,var(--c) 70%,#0b0b35),0 6px 18px rgba(18,23,38,.08) !important}
+.hub-right .news:hover,.hub-right .news.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 40px rgba(103,211,234,.12),0 6px 18px rgba(18,23,38,.08) !important}
+.hub-right .news-item .ph{border-radius:6px}   /* 12/04 형: 사진 모서리 둥근 정도 절반 (12→6px) */
+/* 12/04 형: WHAT'S NEW 칸 바탕 — 왼쪽은 공 남색 그대로, 오른쪽으로 갈수록 어둡게 (위 카드처럼) */
+.hub-right .news{background:linear-gradient(110deg,#2E3A78 0%,#262F66 45%,#171C42 100%)}
+.hub-right .news:hover,.hub-right .news.is-active{background:linear-gradient(110deg,#36448A 0%,#2C3674 45%,#1C2250 100%)}
+/* 12/04 형: 롤오버를 탁한 느낌 대신 맑고 투명하게 — 가장자리 어두운 효과 빼고, 살짝 밝게 + 윗면 유리 반사 + 흰 유리 테두리 (칸 5개 모두) */
+.sites .site,.hub-right .news{transition:filter .35s ease,box-shadow .35s ease}
+.sites .site:hover,.sites .site.is-active,.hub-right .news:hover,.hub-right .news.is-active{
+  filter:brightness(1.08) saturate(1.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.4),0 6px 18px rgba(18,23,38,.08) !important}
+.hub-right .news::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;
+  background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 55%)}
+.hub-right .news:hover::before,.hub-right .news.is-active::before{opacity:1}
+.hub-right .news:hover,.hub-right .news.is-active{background:linear-gradient(110deg,#2E3A78 0%,#262F66 45%,#171C42 100%)}
+.hub .hub-copy h1.hub-title .g{background:linear-gradient(100deg,#2E6BFF,#8B3DFF 52%,#E62BAE);-webkit-background-clip:text;background-clip:text;color:transparent}   /* 12/04 형: 예전 "한 곳에서" 색 */
+/* 12/04 형: 글자 위로 — 화살표를 줄 밖(오른쪽 위 모서리)으로 빼서 라벨 줄이 화살표 높이만큼 벌어지지 않게 */
+@media (min-width:561px){
+  .hub-right .news-item .arrow{position:absolute;top:14px;right:14px;grid-column:auto;grid-row:auto}
+  .hub-right .news-item{align-content:stretch;grid-template-rows:min-content min-content 1fr}
+  .hub-right .news-item .ph{grid-row:1/4}
+  .hub-right .news-item small{align-self:start;margin-top:2px}
+  .hub-right .news-item p{align-self:start}
+  .hub-right .news-item small{grid-column:2/4;align-self:end}
+  .hub-right .news-item h3{margin-top:6px;padding-right:44px}
+  .hub-right .news-item p{padding-right:44px}
+}
+/* 12/04 형: AX 카드 배경은 파랑 → 보라 → 분홍 그라데이션 */
+.sites .site.s-ax{background:linear-gradient(135deg,#2E6BFF 0%,#8B3DFF 55%,#E62BAE 100%) !important}   /* 파랑-보라-분홍 (FAMILY 글자와 같은 색) */
+/* 12/04 형: 손대면 윗부분에 테두리에서 조금 띄운 밝은 하이라이트 (유리 윗면 반사) — 칸 5개 모두 */
+.sites .site::before,.hub-right .news::before{display:block !important;content:"" !important;position:absolute;top:5px;left:8px;right:8px;height:46%;inset:auto;
+  border-radius:18px 18px 40% 40% / 18px 18px 24px 24px;pointer-events:none;z-index:1;opacity:0 !important;transition:opacity .35s ease;
+  background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 100%) !important}
+.sites .site::before,.hub-right .news::before{top:5px;left:8px;right:8px}
+.sites .site:hover::before,.sites .site.is-active::before,.hub-right .news:hover::before,.hub-right .news.is-active::before{opacity:1 !important}
+.hub-right .news::before{height:40%;border-radius:14px 14px 30% 30% / 14px 14px 18px 18px}
+/* 12/04 형: 하이라이트가 튀어서 — 더 옅게 + 가장자리 흐리게(블러) */
+.sites .site::before,.hub-right .news::before{filter:blur(3px);background:linear-gradient(180deg,rgba(255,255,255,.29) 0%,rgba(255,255,255,.095) 55%,rgba(255,255,255,0) 100%) !important}   /* 처음과 블러판의 중간 */
+/* 12/04 형: 글자 묶음을 사진 높이 가운데로 (너무 올라가서) */
+@media (min-width:561px){
+  .hub-right .news-item{grid-template-rows:1fr min-content min-content min-content 1fr}
+  .hub-right .news-item .ph{grid-row:1/6}
+  .hub-right .news-item small{grid-row:2;margin-top:0}
+  .hub-right .news-item h3{grid-row:3}
+  .hub-right .news-item p{grid-row:4}
+}
+.sites .site h2{font-size:23px;font-weight:800;letter-spacing:-.02em}   /* 12/04 형: 카드 제목 조금 더 크고 두껍게 (20/700 → 23/800) */
+/* 12/04 형: 칸마다 자기 색으로 약한 바탕 그림자 (마우스 올렸을 때 안쪽 효과는 그대로) */
+.sites .site,.sites .site-wide{box-shadow:0 8px 20px color-mix(in srgb,var(--c) 22%,transparent) !important}
+.sites .site.s-ax{box-shadow:0 8px 20px rgba(139,61,255,.22) !important}
+.hub-right .news{box-shadow:0 8px 20px rgba(46,58,120,.22) !important}
+.sites .site:hover,.sites .site.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px color-mix(in srgb,var(--c) 22%,transparent) !important}
+.sites .site.s-ax:hover,.sites .site.s-ax.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(139,61,255,.22) !important}
+.hub-right .news:hover,.hub-right .news.is-active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(46,58,120,.22) !important}
+/* 12/04 형: 손대면 윗부분은 밝은 반사, 아랫부분은 살짝 어둡게 (입체감) — 칸 5개 모두 */
+.sites .site::after,.hub-right .news::after{display:block !important;content:"";position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:55%;transform:none !important;
+  border-radius:inherit;pointer-events:none;opacity:0 !important;transition:opacity .35s ease;
+  background:linear-gradient(180deg,rgba(10,12,40,0) 0%,rgba(10,12,40,.2) 100%) !important}
+.sites .site:hover::after,.sites .site.is-active::after,.hub-right .news:hover::after,.hub-right .news.is-active::after{opacity:1 !important}
 </style>
 </head>
 <body>
@@ -444,7 +618,8 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
     <div class="hd">
       <a class="logo" href="#top" aria-label="키움인 처음으로"><img src="assets/kiumin_logo.png" alt="Kiumin" width="702" height="192"></a>
       <nav class="gnb" aria-label="주메뉴">
-        <a href="#sites">패밀리 사이트</a>
+        <a href="#top">패밀리 사이트</a>
+        <a href="#promo">홍보 영상</a>
         <a href="#finder">맞춤 안내</a>
         <a href="about.html">회사 소개</a>
       </nav>
@@ -454,7 +629,8 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
   </div>
 </header>
 <nav id="m-panel" class="m-panel" aria-label="모바일 메뉴">
-  <a href="#sites">패밀리 사이트</a>
+  <a href="#top">패밀리 사이트</a>
+  <a href="#promo">홍보 영상</a>
   <a href="#finder">맞춤 안내</a>
   <a href="about.html">회사 소개</a>
   <a href="#contact">문의하기</a>
@@ -468,9 +644,12 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
         <div class="net-spot">
           <div class="net-ball" aria-hidden="true"></div>
         </div>
+        <div class="hub-copy">
+        <h1 id="hub-h" class="hub-title" data-reveal style="--d:.08s">KIUMIN <span class="g">FAMILY</span> SITE</h1>
+        <p class="hub-lead" data-reveal style="--d:.14s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시, <br>AI 미디어까지 필요한 곳으로 바로 이동하세요.</p>
+      </div>
       </div>
       <div class="hub-right">
-        <span class="pill" data-reveal><b>KIUMIN FAMILY</b> (주)키움인 패밀리 사이트</span>
       <div class="sites" id="sites" aria-label="패밀리 사이트">
         <a class="site s-edu" data-node="0" data-glow data-reveal style="--d:.1s" href="https://xn--cp5b6mf1u.com/" target="_blank" rel="noopener">
           <div class="site-top"><span class="mark" aria-hidden="true">E</span><span class="arrow" aria-hidden="true">→</span></div>
@@ -503,9 +682,17 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
           <span class="sr-only">(새 창)</span>
         </a>
       </div>
+      <div class="news" data-node="4" aria-label="키움인 최신 프로젝트" data-reveal style="--d:.2s">
+        <div class="news-head" aria-hidden="true">
+          <span class="news-mark"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+          <span class="news-k">WHAT'S<br>NEW</span>
+        </div>
+        <div class="news-track">
+          <a class="news-item on" href="https://blog.naver.com/kiumin0500/224478645059" target="_blank" rel="noopener"><div class="ph"><img src="assets/hub/p26-jnu.jpg" alt="" loading="lazy" width="900" height="506"></div><small>PROJECT | 2026</small><h3>전남대학교 AI 활용 행정혁신 교육</h3><span class="arrow" aria-hidden="true">→</span><p>직원·조교 800명 대상 · 만족도 4.89/5.0</p><span class="sr-only">(새 창)</span></a>
+          <a class="news-item" href="https://blog.naver.com/kiumin0500/224478666815" target="_blank" rel="noopener"><div class="ph"><img src="assets/hub/p26-police3.jpg" alt="" loading="lazy" width="900" height="506"></div><small>PROJECT | 2026</small><h3>광주경찰청 정보통신부서 AI 교육</h3><span class="arrow" aria-hidden="true">→</span><p>세계 경찰의 AI 전쟁과 치안 현장의 과제</p><span class="sr-only">(새 창)</span></a>
+          <a class="news-item" href="https://blog.naver.com/kiumin0500/224478653988" target="_blank" rel="noopener"><div class="ph"><img src="assets/hub/p26-digital.jpg" alt="" loading="lazy" width="900" height="506"></div><small>PROJECT | 2026</small><h3>2026 AI 디지털배움터 전남권</h3><span class="arrow" aria-hidden="true">→</span><p>8만 명 가까운 도민과 함께한 디지털 배움</p><span class="sr-only">(새 창)</span></a>
+        </div>
       </div>
-      <div class="hub-copy">
-        <h1 id="hub-h" class="hub-lead" data-reveal style="--d:.08s">교육 서비스부터 기업의 AI 전환, AI 교육 플랫폼, 행사·전시,<br>AI 미디어까지 필요한 곳으로 바로 이동하세요.</h1>
       </div>
     </div>
   </section>
@@ -843,7 +1030,7 @@ footer.rf{background:var(--bg) !important;color:var(--sub);border-top:1px solid 
    - '동작 줄이기' 설정이면 저절로 돌지 않는다. Three.js를 못 불러와도 페이지는 그대로 동작한다. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const SITE_COLORS = ['#2747F5', '#0E8CA8', '#D9467A', '#4F46E5'];   /* 12/02: AI 온저널 공 뺌 (교육·플랫폼·행사·AX) */
+const SITE_COLORS = ['#2747F5', '#0E8CA8', '#D9467A', '#4F46E5', '#2E3A78'];   /* 12/04: 5번째 공 = WHAT'S NEW (남색) */   /* 12/02: AI 온저널 공 뺌 (교육·플랫폼·행사·AX) */
 const BALL_R = 0.15, DEPTH_NEAR = 1.4, DEPTH_FAR = 0.6, GROW = 1.6;
 const SPOKE_COLOR = new THREE.Color('#4A5063'), SPOKE_OPACITY = 0.9;
 
@@ -887,7 +1074,7 @@ function init(host) {
   world.add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 32), new THREE.MeshBasicMaterial({ color: '#121726' })));
 
   /* 색 공 5개 (위·왼쪽·오른쪽·아래·뒤로 고르게) */
-  const balls = [[0.15, 0.95, 0.25], [-0.9, 0.2, 0.4], [0.85, -0.1, 0.5], [-0.1, -0.85, -0.5]]
+  const balls = [[0.15, 0.95, 0.25], [-0.9, 0.2, 0.4], [0.85, -0.1, 0.5], [-0.1, -0.85, -0.5], [0.55, 0.4, -0.75]]
     .map(v => new THREE.Vector3(...v).normalize().multiplyScalar(R))
     .map((p, i) => {
       const color = new THREE.Color(SITE_COLORS[i]);
@@ -918,7 +1105,7 @@ function init(host) {
   }
 
   /* 공 ↔ 오른쪽 카드 연결 (data-node="0~4") */
-  const cards = [...document.querySelectorAll('.sites [data-node]')];
+  const cards = [...document.querySelectorAll('.sites [data-node], .news[data-node]')];
   let cardHover = -1, ballHover = -1, active = -1;
   function sync() {
     const a = ballHover >= 0 ? ballHover : cardHover;
@@ -1032,7 +1219,7 @@ function init(host) {
     // 12/02: 큰 화면에서는 공의 세로 중심을 오른쪽 카드 4칸(패밀리 사이트 표시 제외)의 가운데에 맞춘다
     const cardsBox = document.querySelector('.sites').getBoundingClientRect();
     const cx = sr.left - hr.left + (phone ? sr.width / 2 : wide ? sr.width - sr.height / 2 : sr.height / 2);
-    const cy = wide ? cardsBox.top - hr.top + cardsBox.height / 2 : sr.top - hr.top + sr.height / 2;
+    const cy = sr.top - hr.top + sr.height / 2;
     world.position.set((cx / w * 2 - 1) * halfW, (1 - cy / h * 2) * halfH, 0);
     world.scale.setScalar(rpx / (R * ppu));
   }
@@ -1168,6 +1355,24 @@ function init(host) {
     sync();
   }, { threshold: [0, 0.5] }).observe(v);
   window.addEventListener('scroll', sync, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  const box = document.querySelector('.news');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = box.querySelectorAll('.news-item');
+  let n = 0, hold = false;
+  box.addEventListener('mouseenter', function () { hold = true; });
+  box.addEventListener('mouseleave', function () { hold = false; });
+  box.addEventListener('focusin', function (e) { hold = true; items[n].classList.remove('on'); n = [].indexOf.call(items, e.target.closest('.news-item')); items[n].classList.add('on'); });
+  box.addEventListener('focusout', function () { hold = false; });
+  setInterval(function () {
+    if (hold || document.hidden) return;
+    items[n].classList.remove('on');
+    n = (n + 1) % items.length;
+    items[n].classList.add('on');
+  }, 4000);
 })();
 </script>
 </body>
